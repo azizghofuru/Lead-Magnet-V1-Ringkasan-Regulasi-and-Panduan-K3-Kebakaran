@@ -1,0 +1,53 @@
+Buatkan sebuah Landing Page B2B yang interaktif, modern, dan responsif menggunakan React, Tailwind CSS, dan Lucide React Icons untuk REKAPURA. 
+
+TUJUAN LANDING PAGE:
+Landing page ini diakses oleh prospect yang mengeklik link dari campaign email (MQL). Tujuan utama halaman ini adalah membangun kesadaran (awareness) tentang risiko ketidakpatuhan regulasi K3 Kebakaran, memberikan value gratis (Ebook & Checklist), lalu mengarahkan mereka untuk menggunakan layanan konsultasi/pelatihan K3 dari REKAPURA.
+
+BAHASA & IDENTITAS BRAND:
+- Nama Brand: REKAPURA
+- Bahasa: 100% Bahasa Indonesia baku dan profesional.
+- Warna Utama:
+  * Background Utama: #fdf6e7 (Warm Soft Cream)
+  * Primary Accent: #003fff (Electric Blue - Logo, Header, Borders)
+  * Call to Action (CTA): #ff7d00 (Vibrant Orange - Tombol Interaktif)
+
+STRUKTUR LANDING PAGE:
+
+1. HERO SECTION:
+   - Headline: "Pusat Acuan Regulasi & Kepatuhan K3 Kebakaran Indonesia"
+   - Sub-headline: "Akses ringkasan regulasi resmi, unduh panduan inspeksi, dan ukur tingkat kesiapan kepatuhan gedung/perusahaan Anda bersama REKAPURA."
+   - Button CTA Utama (#ff7d00): "Download Ebook Regulasi & Checklist (PDF)" -> Smooth scroll ke section download.
+
+2. SECTION 1: RINGKASAN REGULASI & SANKSI KETIDAKPATUHAN (Problem Trigger):
+   - Ringkasan 4 Regulasi Utama (UU No. 1 1970, Permenaker 04/1980, Kepmenaker 186/1999, Permenaker 02/1983) dalam bentuk Card Grid.
+   - Highlight Box khusus bertema Peringatan: "Risiko Ketidakpatuhan: Mulai dari sanksi administratif, pembekuan izin operasional, hingga penolakan klaim asuransi saat terjadi insiden."
+
+3. SECTION 2: INTERACTIVE COMPLIANCE SELF-CHECK (Kalkulator Kesiapan K3):
+   - Widget interaktif sederhana dengan 3 pertanyaan Toggle Yes/No:
+     1. Apakah APAR dan Sistem Alarm di tempat kerja diinspeksi secara berkala?
+     2. Apakah jumlah Tim Penanggulangan Kebakaran sudah sesuai kriteria tingkat risiko gedung?
+     3. Apakah petugas K3 Kebakaran Anda memiliki lisensi/sertifikasi resmi Kemnaker yang masih aktif?
+   - Hasil Otomatis:
+     * Jika ada "No": Tampilkan status "Status Kepatuhan: Berisiko / Perlu Evaluasi" + Tombol CTA: "Konsultasikan Kebutuhan Anda dengan Rekapura".
+
+4. SECTION 3: LEAD MAGNET DOWNLOAD (Ebook & Master Checklist):
+   - Card khusus download Ebook PDF Ringkasan Regulasi + Checklist Risiko Kebakaran.
+   - Form Singkat:
+     * Nama Lengkap
+     * Email Bisnis
+     * Nama Perusahaan
+   - Button (#ff7d00): "Unduh Ebook & Checklist PDF" (Tampilkan Toast Pop-up sukses setelah dikirim).
+
+5. SECTION 4: BRIDGE TO REKAPURA SERVICES (Solusi Layanan):
+   - Headline: "Butuh Bantuan Memenuhi Standar K3 Kebakaran Perusahaan Anda?"
+   - Tampilkan 3 Solusi Utama REKAPURA:
+     1. Pelatihan & Sertifikasi K3 Kebakaran Kemnaker RI (Kelas Petugas, Regu, & Ahli K3).
+     2. In-House Training & Simulasi Evakuasi Kebakaran Gedung.
+     3. Konsultasi & Audit Sistem Proteksi Kebakaran.
+   - Button CTA (#003fff / WhatsApp): "Konsultasi Gratis via WhatsApp Rekapura"
+
+6. FOOTER:
+   - Copyright REKAPURA, Link Kebijakan Privasi, dan kontak resmi Rekapura.
+
+KUALITAS KODE:
+- Clean Code, React Functional Components, Tailwind CSS, Mobile-first responsive layout.

@@ -1,0 +1,6 @@
+{
+  "name": "REKAPURA Landing Page",
+  "description": "Master Cheatsheet & Checklist Kepatuhan K3 Kebakaran di Indonesia",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

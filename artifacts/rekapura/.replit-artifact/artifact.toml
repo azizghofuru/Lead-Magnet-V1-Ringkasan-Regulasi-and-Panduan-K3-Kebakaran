@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "REKAPURA Landing Page"
+description = "A B2B landing page for REKAPURA, an Indonesian fire safety (K3 Kebakaran) compliance services company. Targets MQL prospects from email campaigns to build awareness about K3 regulation risks, offer a free Ebook/Checklist lead magnet, and drive WhatsApp consultation bookings."
+version = "1.0.0"
+id = "artifacts/rekapura"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20136
+
+[services.development]
+run = "pnpm --filter @workspace/rekapura run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rekapura", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/rekapura/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20136"
+BASE_PATH = "/"
