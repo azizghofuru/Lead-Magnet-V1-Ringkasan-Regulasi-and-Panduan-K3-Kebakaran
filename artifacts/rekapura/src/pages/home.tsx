@@ -1,24 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'sonner';
 import {
   Shield,
   AlertTriangle,
-  FileText,
-  CheckCircle,
   Phone,
   Mail,
   Download,
   Menu,
   X,
-  FileWarning,
-  Building2,
   Users,
   BadgeAlert,
   ArrowRight,
   Flame,
   CheckCircle2,
-  AlertCircle,
   Scale,
   BellRing
 } from 'lucide-react';
@@ -41,23 +36,107 @@ const itemVariants = {
 
 function ZohoOptinForm() {
   const srcDoc = `<!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script type="text/javascript" src="https://ma.zoho.com/js/optin.min.js" onload="setupSF('sf3zef4338b38ec299cb2a8d90d3b01b1df8f79118bb8f77f52de20312abcda9b656','ZCFORMVIEW',false,'light')"></script>
   <script type="text/javascript">
     function runOnFormSubmit_sf3zef4338b38ec299cb2a8d90d3b01b1df8f79118bb8f77f52de20312abcda9b656(th){};
   </script>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 10px;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: transparent;
+      padding: 12px;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ffffff;
+      color: #1e293b;
+    }
+    #signupMainDiv { max-width: 100% !important; margin: 0 auto; }
+    #SIGNUP_PAGE { display: block !important; }
+    #SIGNUP_BODY_ALL {
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 16px !important;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      background: #ffffff;
+    }
+    #SIGNUP_HEADING {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      padding: 18px 20px !important;
+      text-align: center !important;
+      font-family: inherit !important;
+      margin: 0 !important;
+      letter-spacing: -0.01em;
+    }
+    #SIGNUP_BODY {
+      background: #ffffff !important;
+      padding: 20px !important;
+    }
+    .zcsffield {
+      padding: 6px 0 !important;
+      margin-bottom: 4px;
+    }
+    [name="SIGNUP_FORM_LABEL"] {
+      font-family: inherit !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      color: #334155 !important;
+      margin-bottom: 4px !important;
+      display: block;
+    }
+    [changeitem="SIGNUP_FORM_FIELD"] {
+      width: 100% !important;
+      height: 42px !important;
+      padding: 8px 12px !important;
+      font-size: 14px !important;
+      font-family: inherit !important;
+      color: #0f172a !important;
+      background-color: #f8fafc !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      outline: none !important;
+      transition: all 0.2s ease !important;
+      box-sizing: border-box !important;
+    }
+    [changeitem="SIGNUP_FORM_FIELD"]:focus {
+      border-color: #ea580c !important;
+      background-color: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15) !important;
+    }
+    #REQUIRED_FIELD_TEXT {
+      color: #ef4444 !important;
+      font-size: 12px !important;
+      font-family: inherit !important;
+      padding: 6px 0 !important;
+    }
+    #zcWebOptin {
+      width: 100% !important;
+      height: 46px !important;
+      background-color: #ea580c !important;
+      color: #ffffff !important;
+      font-family: inherit !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      border: none !important;
+      border-radius: 10px !important;
+      cursor: pointer !important;
+      transition: all 0.2s ease !important;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3) !important;
+      margin-top: 8px !important;
+      white-space: normal !important;
+    }
+    #zcWebOptin:hover {
+      background-color: #c2410c !important;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.4) !important;
     }
     #zcOptinOverLay {
       display: none;
@@ -66,7 +145,7 @@ function ZohoOptinForm() {
       left: 0;
       width: 100%;
       height: 100vh;
-      background-color: rgba(0, 0, 0, 0.5);
+      background: rgba(15, 23, 42, 0.6);
       z-index: 9998;
     }
     #zcOptinSuccessPopup {
@@ -76,82 +155,133 @@ function ZohoOptinForm() {
       left: 50% !important;
       transform: translate(-50%, -50%);
       width: 90% !important;
-      max-width: 500px !important;
+      max-width: 480px !important;
       height: auto !important;
-      background-color: #FFFFFF;
-      border: 1px solid #E6E6E6;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-      padding: 25px !important;
-      border-radius: 8px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+      padding: 24px !important;
+      border-radius: 16px;
       z-index: 9999;
       box-sizing: border-box;
-    }
-    #customForm {
-      width: 100%;
-    }
-    #customForm > div {
-      margin: 0 auto;
+      text-align: center;
     }
   </style>
 </head>
 <body>
   <div name="signupFormContainer">
-    <input type="hidden" id="signupTmplName" value="quick_form_19">
+    <input type="hidden" id="signupTmplName" value="large_form_11">
     <input type="hidden" value="0" id="recapThemeOptin">
     <input type="hidden" id="orgNameFull" value="Rekapura">
-    
     <div id="sf3zef4338b38ec299cb2a8d90d3b01b1df8f79118bb8f77f52de20312abcda9b656" data-type="signupform">
       <div id="customForm">
-        <div class="quick_form_19_css" style="background-color: #ffffff; width: 100%; max-width: 320px; z-index: 2; font-family: Arial, sans-serif; border: 1px solid #cecece; border-radius: 8px; overflow: hidden; padding: 10px; box-sizing: border-box;" name="SIGNUP_BODY">
-          <div style="text-align: center">
-            <div style="font-size: 20px; font-weight: bold; color: #40494e; text-align: center; padding: 15px 0 5px; width: 100%; display: block" id="SIGNUP_HEADING">Join Our Newsletter</div>
-            
-            <form method="POST" id="zcampaignOptinForm" style="margin: 0px; width: 100%" action="https://gbchf-zgpm.maillist-manage.com/weboptin.zc" target="_zcSignup">
-              <div style="background-color: rgb(255, 235, 232); padding: 10px; color: rgb(210, 0, 0); font-size: 11px; margin: 10px 0; border: 1px solid rgb(255, 217, 211); display: none" id="errorMsgDiv">Please correct the marked field(s) below.</div>
-              
-              <div style="position: relative; width: 100%; max-width: 260px; height: 40px; margin-top: 15px; display: inline-block">
-                <input type="text" style="font-size: 13px; border: 1px solid #e0e0e0; border-radius: 4px; width: 100%; height: 100%; outline: none; padding: 5px 10px; box-sizing: border-box; color: #333; text-align: center; background-color: #f9f9f9" placeholder="Email" name="CONTACT_EMAIL" id="EMBED_FORM_EMAIL_LABEL">
+        <input type="hidden" id="recapTheme" value="0">
+        <input type="hidden" id="isRecapIntegDone" value="false">
+        <input type="hidden" id="recapMode" value="1482505000003063018">
+        <input type="hidden" id="signupFormType" value="LargeForm_Vertical">
+        <div name="SIGNUP_PAGE" id="SIGNUP_PAGE" class="SIGNUP_PAGE large_form_11_css">
+          <div>
+            <div id="signupMainDiv" name="SIGNUPFORM" changeid="SIGNUPFORM" changename="SIGNUPFORM">
+              <div>
+                <div style="position:relative;">
+                  <div id="Zc_SignupSuccess" style="display:none;position:absolute;margin-left:4%;width:90%;background-color: white; padding: 10px; border: 2px solid #22c55e; border-radius: 8px; margin-top: 10px; margin-bottom:10px; word-break:break-all">
+                    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                      <tbody>
+                        <tr>
+                          <td width="10%">
+                            <img class="successicon" src="https://ma.zoho.com/images/challangeiconenable.jpg" align="absmiddle" alt="success">
+                          </td>
+                          <td>
+                            <span id="signupSuccessMsg" style="color: #15803d; font-family: sans-serif; font-size: 14px; font-weight: 600; word-break:break-word">&nbsp;&nbsp;Terima kasih telah mendaftar!</span>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <form method="POST" id="zcampaignOptinForm" style="margin:0px;" action="https://qngp-zinc.maillist-manage.com/weboptin.zc" target="_zcSignup">
+                  <div id="SIGNUP_BODY_ALL" name="SIGNUP_BODY_ALL">
+                    <h1 id="SIGNUP_HEADING" name="SIGNUP_HEADING" changeid="SIGNUP_MSG" changetype="SIGNUP_HEADER">Unduh Ebook & Master Checklist</h1>
+                    <div id="SIGNUP_BODY" name="SIGNUP_BODY">
+                      <div style="margin:0px auto;text-align:left;">
+                        <div style="display:none;background-color:#FFEBE8;padding:10px; color:#d20000; font-size:12px; margin:10px 0px;border:solid 1px #ffd9d3; border-radius:6px;" id="errorMsgDiv">Mohon lengkapi atau perbaiki bidang di bawah ini.</div>
+                        <div>
+                          <div name="fieldsdivSf" class="zcsffieldsdiv">
+                            <div class="zcsffield" fieldid="1482505000000000023">
+                              <div>
+                                <div name="SIGNUP_FORM_LABEL">First Name <span name="SIGNUP_REQUIRED" style="color:#ef4444;">*</span></div>
+                                <div>
+                                  <input name="FIRSTNAME" changeitem="SIGNUP_FORM_FIELD" maxlength="100" type="text" required="true" value="">
+                                  <span style="display:none" id="dt_FIRSTNAME">1,true,1,First Name,2</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="zcsffield" fieldid="1482505000000000025">
+                              <div>
+                                <div name="SIGNUP_FORM_LABEL">Last Name <span name="SIGNUP_REQUIRED" style="color:#ef4444;">*</span></div>
+                                <div>
+                                  <input name="LASTNAME" changeitem="SIGNUP_FORM_FIELD" maxlength="50" type="text" required="true" value="">
+                                  <span style="display:none" id="dt_LASTNAME">1,true,1,Last Name,2</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="zcsffield" fieldid="1482505000000000027">
+                              <div>
+                                <div name="SIGNUP_FORM_LABEL">Company Name <span name="SIGNUP_REQUIRED" style="color:#ef4444;">*</span></div>
+                                <div>
+                                  <input name="COMPANYNAME" changeitem="SIGNUP_FORM_FIELD" maxlength="100" type="text" required="true" value="">
+                                  <span style="display:none" id="dt_COMPANYNAME">1,true,1,Company Name,2</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div class="zcsffield" fieldid="1482505000000000021">
+                              <div>
+                                <div name="SIGNUP_FORM_LABEL">Company Email Address <span name="SIGNUP_REQUIRED" style="color:#ef4444;">*</span></div>
+                                <div>
+                                  <input name="CONTACT_EMAIL" changeitem="SIGNUP_FORM_FIELD" maxlength="100" type="email" required="true" value="">
+                                  <span style="display:none" id="dt_CONTACT_EMAIL">1,true,6,Lead Email,2</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <div id="REQUIRED_FIELD_TEXT" name="SIGNUP_REQUIRED">*Required fields</div>
+                          <div style="text-align:center;">
+                            <input type="button" action="Save" id="zcWebOptin" name="SIGNUP_SUBMIT_BUTTON" value="Unduh Ebook & Master Checklist">
+                          </div>
+                          <input type="hidden" id="fieldBorder" value="">
+                          <input type="hidden" name="zc_trackCode" id="zc_trackCode" value="" onload="">
+                          <input type="hidden" name="viewFrom" id="viewFrom" value="URL_ACTION">
+                          <input type="hidden" id="submitType" name="submitType" value="optinCustomView">
+                          <input type="hidden" id="lD" name="lD" value="">
+                          <input type="hidden" name="emailReportId" id="emailReportId" value="">
+                          <input type="hidden" name="zx" id="cmpZuid" value="12ffbf24b">
+                          <input type="hidden" name="zcvers" value="3.0">
+                          <input type="hidden" name="oldListIds" id="allCheckedListIds" value="">
+                          <input type="hidden" id="mode" name="mode" value="OptinCreateView">
+                          <input type="hidden" id="zcld" name="zcld" value="">
+                          <input type="hidden" id="zctd" name="zctd" value="11492ea715ebe47a9">
+                          <input type="hidden" id="document_domain" value="">
+                          <input type="hidden" id="zc_Url" value="qngp-zinc.maillist-manage.com">
+                          <input type="hidden" id="new_optin_response_in" value="0">
+                          <input type="hidden" id="duplicate_optin_response_in" value="0">
+                          <input type="hidden" id="zc_formIx" name="zc_formIx" value="3zef4338b38ec299cb2a8d90d3b01b1df8f79118bb8f77f52de20312abcda9b656">
+                        </div>
+                      </div>
+                      <input type="hidden" id="isCaptchaNeeded" value="false">
+                      <input type="hidden" id="superAdminCap" value="0">
+                      <img src="https://qngp-zinc.maillist-manage.com/images/spacer.gif" onload="referenceSetter(this)" id="refImage" style="display:none;">
+                    </div>
+                  </div>
+                </form>
               </div>
-              
-              <div style="position: relative; width: 100%; max-width: 260px; height: 40px; margin-top: 10px; display: inline-block">
-                <input type="text" style="font-size: 13px; border: 1px solid #e0e0e0; border-radius: 4px; width: 100%; height: 100%; outline: none; padding: 5px 10px; box-sizing: border-box; color: #333; text-align: center; background-color: #f9f9f9" placeholder="Name" name="LASTNAME" id="EMBED_FORM_NAME_LABEL">
-              </div>
-              
-              <div style="position: relative; width: 100%; max-width: 160px; height: 40px; margin: 20px 0 15px; display: inline-block">
-                <input type="button" style="text-align: center; width: 100%; height: 100%; border: 0; color: #ffffff; border-radius: 20px; cursor: pointer; outline: none; font-size: 14px; font-weight: bold; background-color: #f6501c;" name="SIGNUP_SUBMIT_BUTTON" id="zcWebOptin" value="Join Now">
-              </div>
-
-              <!-- Hidden Inputs Zoho -->
-              <input type="hidden" id="fieldBorder" value="">
-              <input type="hidden" id="submitType" name="submitType" value="optinCustomView">
-              <input type="hidden" id="emailReportId" name="emailReportId" value="">
-              <input type="hidden" id="formType" name="formType" value="QuickForm">
-              <input type="hidden" name="zx" id="cmpZuid" value="12ffbf24b">
-              <input type="hidden" name="zcvers" value="3.0">
-              <input type="hidden" name="oldListIds" id="allCheckedListIds" value="">
-              <input type="hidden" id="mode" name="mode" value="OptinCreateView">
-              <input type="hidden" id="zcld" name="zcld" value="">
-              <input type="hidden" id="zctd" name="zctd" value="">
-              <input type="hidden" id="document_domain" value="">
-              <input type="hidden" id="zc_Url" value="qngp-zinc.maillist-manage.com">
-              <input type="hidden" id="new_optin_response_in" value="0">
-              <input type="hidden" id="duplicate_optin_response_in" value="0">
-              <input type="hidden" name="zc_trackCode" id="zc_trackCode" value="ZCFORMVIEW">
-              <input type="hidden" id="zc_formIx" name="zc_formIx" value="3zef4338b38ec299cb2a8d90d3b01b1df8f79118bb8f77f52de20312abcda9b656">
-              <input type="hidden" id="viewFrom" value="URL_ACTION">
-              <span style="display: none" id="dt_CONTACT_EMAIL">1,true,6,Lead Email,2</span>
-              <span style="display: none" id="dt_FIRSTNAME">1,false,1,First Name,2</span>
-              <span style="display: none" id="dt_LASTNAME">1,false,1,Last Name,2</span>
-            </form>
+            </div>
           </div>
         </div>
       </div>
     </div>
-    
-    <!-- 4. Popup & Overlay (Elemen Tunggal) -->
     <div id="zcOptinOverLay" oncontextmenu="return false"></div>
     <div id="zcOptinSuccessPopup">
-      <span style="position: absolute; top: 10px; right: 12px; cursor: pointer;" id="closeSuccess">
+      <span style="position: absolute;top: 12px;right: 12px;z-index:99999;cursor: pointer;" id="closeSuccess">
         <img src="https://ma.zoho.com/images/videoclose.png" alt="close" style="width:14px;">
       </span>
       <div id="zcOptinSuccessPanel"></div>
@@ -163,31 +293,9 @@ function ZohoOptinForm() {
   return (
     <iframe
       srcDoc={srcDoc}
-      title="Zoho Optin Form"
-      className="w-full h-[380px] border-0 overflow-hidden"
+      title="Formulir Unduh Ebook Rekapura"
+      className="w-full h-[520px] border-0 overflow-hidden block rounded-2xl"
     />
-  );
-}
-
-function YesNoToggle({ question, value, onChange }: { question: string, value: boolean | null, onChange: (val: boolean) => void }) {
-  return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 border border-border/50 bg-white rounded-xl shadow-sm hover:border-primary/20 transition-colors">
-      <p className="font-medium text-foreground text-sm sm:text-base flex-1 leading-snug">{question}</p>
-      <div className="flex bg-muted/50 p-1.5 rounded-lg shrink-0 gap-1">
-        <button
-          onClick={() => onChange(true)}
-          className={`px-5 py-2 rounded-md text-sm font-semibold transition-all ${value === true ? 'bg-primary text-primary-foreground shadow-md scale-[1.02]' : 'text-muted-foreground hover:text-foreground hover:bg-white/50'}`}
-        >
-          Ya
-        </button>
-        <button
-          onClick={() => onChange(false)}
-          className={`px-5 py-2 rounded-md text-sm font-semibold transition-all ${value === false ? 'bg-destructive text-destructive-foreground shadow-md scale-[1.02]' : 'text-muted-foreground hover:text-foreground hover:bg-white/50'}`}
-        >
-          Tidak
-        </button>
-      </div>
-    </div>
   );
 }
 
@@ -604,7 +712,7 @@ export default function Home() {
               </ul>
             </div>
             
-            <div className="bg-white rounded-3xl p-4 sm:p-6 shadow-2xl text-foreground flex flex-col justify-center items-center overflow-hidden">
+            <div className="w-full max-w-lg mx-auto bg-white rounded-2xl shadow-2xl p-2 sm:p-4 border border-white/20">
               <ZohoOptinForm />
             </div>
           </div>
@@ -666,12 +774,7 @@ export default function Home() {
           <div className="grid md:grid-cols-4 gap-12 mb-12">
             <div className="md:col-span-2">
               <div className="flex items-center gap-2 mb-6">
-                <div className="w-8 h-8 rounded bg-primary flex items-center justify-center">
-                  <Flame className="w-5 h-5 text-white" />
-                </div>
-                <span className="font-extrabold text-xl tracking-tight text-white uppercase">
-                  Rekapura
-                </span>
+                <img src={`${import.meta.env.BASE_URL}logo-rekapura.png`} alt="Rekapura" className="h-12 w-auto object-contain" />
               </div>
               <p className="text-white/60 max-w-md font-medium leading-relaxed">Together We Do Things Safer</p>
             </div>
